@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+<h2>Danh sach sach</h2>
+
+<table width="100%" border="0">
+  <tr>
+    <td>
+      <form th:action="@{/books}" method="get">
+        <input type="text" name="keyword" placeholder="Tim ten hoac tac gia" style=" width: 200px;">
+        <button type="submit">Tim kiem</button>
+      </form>
+    </td>
+    <td align="right">
+      <a th:href="@{/books/add}">Them sach moi</a>
+    </td>
+  </tr>
+</table>
+<table border="1" width="100%" cellpadding="10" style="border-collapse: collapse;">
+  <thead>
+
+  <tr bgcolor="#eeeeee">
+    <th width="5%">ID</th>
+    <th width="10%">Anh bia</th>
+    <th>Tieu de</th>
+    <th width="20%">Tac gia</th>
+    <th width="10%">So luong</th>
+    <th width="15%">Thao tac</th>
+  </tr>
+
+  </thead>
+  <tbody>
+  <tr th:each="b : ${books}">
+    <td align="center" th:text="${b.id}"></td>
+    <td align="center">
+      <img th:if="${b.coverImage != null && !b.coverImage.isEmpty()}"
+           th:src="@{'/uploads/' + ${b.coverImage}}" width="60">
+      <img th:unless="${b.coverImage != null && !b.coverImage.isEmpty()}"
+           src="https://via.placeholder.com" alt="No Image">
+    </td>
+    <td th:text="${b.title}"></td>
+    <td th:text="${b.author}"></td>
+    <td align="center" th:text="${b.quantity}"></td>
+    <td align="center">
+      <a th:href="@{'/books/edit/' + ${b.id}}">Sua</a> |
+      <a th:href="@{'/books/delete/' + ${b.id}}"
+         onclick="return confirm('Ban co chac muon xoa')">Xoa</a>
+    </td>
+  </tr>
+  <tr th:if="${books.isEmpty()}">
+    <td colspan="6" align="center">Hệ thống chưa có dữ liệu sách</td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>

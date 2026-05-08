@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<body>
+<h2 th:text="${bookDto.id == null ? 'Them sach moi' : 'Cap nhat sach'}"></h2>
+<form th:action="@{/books/save}" th:object="${bookDto}" method="post" enctype="multipart/form-data">
+  <input type="hidden" th:field="*{id}">
+  <input type="hidden" th:field="*{currentImage}">
+  <table>
+    <tr>
+      <td>Tieu de:</td>
+      <td>
+        <input type="text" th:field="*{title}">
+        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <td>Tac gia:</td>
+      <td>
+        <input type="text" th:field="*{author}">
+        <div th:if="${#fields.hasErrors('author')}" th:errors="*{author}" style="color: red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <td>So luong:</td>
+      <td>
+        <input type="number" th:field="*{quantity}">
+        <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" style="color: red;"></div>
+      </td>
+    </tr>
+    <tr>
+      <td>Anh bia:</td>
+      <td><input type="file" name="imageFile"></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td><button type="submit">Luu du lieu</button></td>
+    </tr>
+  </table>
+</form>
+<br>
+<a th:href="@{/books}">Quay lai danh sach</a>
+</body>
+</body>
+</html>
